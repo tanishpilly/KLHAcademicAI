@@ -1109,14 +1109,16 @@ def ingest_document(force: bool = False) -> dict[str, Any]:
             f"KLH regulations PDF not found at {PDF_PATH}. Please place KLH_Document.pdf in data/."
         )
 
-    VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
     pdf_sha = compute_file_sha256(PDF_PATH)
 
+    # Check existing index BEFORE attempting any directory writes (safe on read-only filesystems like Vercel)
     if not force and _is_already_ingested(pdf_sha):
         meta = load_ingestion_meta() or {}
         logger.info("Document already indexed (%d chunks). Skipping re-ingestion.", meta.get("chunk_count", 0))
         meta["skipped_duplicate"] = True
         return meta
+
+    VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
 
     t0 = time.perf_counter()
     logger.info("Starting ingestion of %s ...", PDF_PATH)

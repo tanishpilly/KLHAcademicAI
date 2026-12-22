@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock,
   FileText,
-  GraduationCap,
   Info,
   MessageSquare,
   MessageSquarePlus,
@@ -52,15 +51,19 @@ export default function Sidebar({
       >
         {/* Logo */}
         <div className="flex items-center justify-between px-4 py-4 border-b border-white/10">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 shadow-glow">
-              <GraduationCap className="h-5 w-5 text-white" />
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-white/15">
+              <img
+                src="/klh-logo.png"
+                alt="KLH University logo"
+                className="h-full w-full object-contain"
+              />
             </div>
-            <div>
-              <h1 className="font-display text-sm font-extrabold tracking-tight text-white leading-tight">
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-sm font-extrabold tracking-tight text-white leading-tight">
                 KLH ACADEMIC AI
               </h1>
-              <p className="text-[10px] font-medium text-indigo-300/90 tracking-wide">
+              <p className="truncate text-[10px] font-medium text-indigo-300/90 tracking-wide">
                 Y25 B.Tech. Regulations
               </p>
             </div>

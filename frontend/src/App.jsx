@@ -290,6 +290,13 @@ export default function App() {
             >
               <Menu className="h-5 w-5" />
             </button>
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-slate-200/80 lg:hidden">
+              <img
+                src="/klh-logo.png"
+                alt="KLH University logo"
+                className="h-full w-full object-contain"
+              />
+            </div>
             <div className="flex min-w-0 items-center gap-2">
               <span className="truncate font-display text-sm font-bold text-navy-900">
                 {activeConversation ? activeConversation.title : 'Your Academic Rules, Simplified.'}
@@ -381,11 +388,15 @@ export default function App() {
           <div className="mx-auto max-w-4xl">
             {messages.length === 0 ? (
               <div className="flex min-h-[65vh] flex-col items-center justify-center py-4 animate-fade-in-up">
-                {/* Glowing AI Icon */}
+                {/* Official KLH University Logo */}
                 <div className="relative mb-5">
-                  <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-500/25 via-indigo-500/25 to-violet-500/25 blur-xl" />
-                  <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-900 via-indigo-900 to-violet-700 text-white shadow-xl border border-white/10">
-                    <Sparkles className="h-8 w-8 text-indigo-200" />
+                  <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-500/20 via-indigo-500/20 to-violet-500/20 blur-xl" />
+                  <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl bg-white p-1.5 shadow-xl border border-slate-200/80">
+                    <img
+                      src="/klh-logo.png"
+                      alt="KLH University logo"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                 </div>
 

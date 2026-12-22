@@ -123,8 +123,15 @@ class HybridRetriever:
                 self._numpy_embeddings = np.load(npy_path)
 
         if self._embed_model is None:
-            from .embeddings import MiniLMEmbedder
-            self._embed_model = MiniLMEmbedder(EMBEDDING_MODEL_NAME)
+            try:
+                from .embeddings import MiniLMEmbedder
+                self._embed_model = MiniLMEmbedder(EMBEDDING_MODEL_NAME)
+            except Exception as exc:
+                logger.warning(
+                    "Local embedding model unavailable (%s); continuing with BM25 keyword retrieval.",
+                    exc,
+                )
+                self._embed_model = None
 
         self._loaded = True
         logger.info(
@@ -135,7 +142,17 @@ class HybridRetriever:
         )
 
     def _dense_search(self, query: str, top_k: int) -> list[tuple[str, float]]:
-        q_vec = self._embed_model.encode([query])[0]
+        if self._embed_model is None:
+            return []
+        try:
+            q_vec = self._embed_model.encode([query])[0]
+        except (ImportError, ModuleNotFoundError) as exc:
+            logger.info("Local dense embedder unavailable (%s); using BM25 retrieval on serverless runtime.", exc)
+            self._embed_model = None
+            return []
+        except Exception as exc:
+            logger.warning("Dense query embedding failed (%s); falling back to BM25 results.", exc)
+            return []
         if self._vector_backend == "chromadb" and self._chroma_col is not None:
             n_results = min(top_k, self._chroma_col.count())
             if n_results <= 0:
@@ -272,6 +289,7 @@ class HybridRetriever:
                 "returned": len(selected),
                 "max_dense_score": round(max_dense, 4),
                 "max_bm25_score": round(max_bm25, 4),
+                "dense_available": bool(dense_hits),
                 "vector_backend": self._vector_backend,
                 "embedding_model": EMBEDDING_MODEL_NAME,
             },

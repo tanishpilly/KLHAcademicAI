@@ -1,0 +1,355 @@
+{
+  "document_name": "KLH_Document.pdf",
+  "pdf_sha256": "5de2bb56eb85dc2653788434b2405f3a9461478c99a154ba05c22bba5a69932c",
+  "total_pages": 28,
+  "printed_page_range": "2-29",
+  "chunk_count": 61,
+  "table_chunk_count": 6,
+  "image_table_ocr_count": 3,
+  "section_count": 48,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "vector_backend": "numpy_cosine",
+  "retrieval_method": "Hybrid (NumPy Cosine Dense + BM25Okapi + Reciprocal Rank Fusion)",
+  "chunking_strategy": "Section-aware + Atomic Tables (~560-780 tokens, 100-token overlap)",
+  "indexed_at": "2026-12-22T03:47:36.813862+00:00",
+  "ingestion_time_ms": 24832,
+  "skipped_duplicate": false,
+  "sections": [
+    {
+      "section_name": "Program Educational Objectives (PEOs)",
+      "pdf_page": 1,
+      "printed_page": "2",
+      "chunk_count": 2,
+      "has_table": true
+    },
+    {
+      "section_name": "Program Outcomes & Program Specific Outcomes (PO & PSO)",
+      "pdf_page": 2,
+      "printed_page": "3",
+      "chunk_count": 2,
+      "has_table": true
+    },
+    {
+      "section_name": "Admission Eligibility Criteria",
+      "pdf_page": 3,
+      "printed_page": "4",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Program Structure and Curriculum",
+      "pdf_page": 3,
+      "printed_page": "4",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Academic Flexibilities — Major Flexibilities",
+      "pdf_page": 3,
+      "printed_page": "4",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Academic Flexibilities — Program Add-ons",
+      "pdf_page": 4,
+      "printed_page": "5",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Academic Flexibilities — Degree Combinations Matrix",
+      "pdf_page": 4,
+      "printed_page": "5",
+      "chunk_count": 1,
+      "has_table": true
+    },
+    {
+      "section_name": "Registration Process — Key Guidelines",
+      "pdf_page": 5,
+      "printed_page": "6",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Registration Process — Registration Flexibilities",
+      "pdf_page": 5,
+      "printed_page": "6",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Course Categories",
+      "pdf_page": 6,
+      "printed_page": "7",
+      "chunk_count": 4,
+      "has_table": false
+    },
+    {
+      "section_name": "Requirements for the award of Degree",
+      "pdf_page": 8,
+      "printed_page": "9",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Multiple Entry and Exit System",
+      "pdf_page": 9,
+      "printed_page": "10",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Branch Transfer",
+      "pdf_page": 9,
+      "printed_page": "10",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Academic Bank of Credits",
+      "pdf_page": 10,
+      "printed_page": "11",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Award of Class",
+      "pdf_page": 10,
+      "printed_page": "11",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Award of Medals",
+      "pdf_page": 10,
+      "printed_page": "11",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Course Flexibilities",
+      "pdf_page": 10,
+      "printed_page": "11",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Attendance calculation in a course",
+      "pdf_page": 11,
+      "printed_page": "12",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Attendance requirements leading to promotion",
+      "pdf_page": 11,
+      "printed_page": "12",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Attendance-based marks",
+      "pdf_page": 11,
+      "printed_page": "12",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Attendance waiver — Academic Excellence",
+      "pdf_page": 11,
+      "printed_page": "12",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Attendance waiver — Sports Representation",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Compensatory (Extra) attendance policy",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Course-based promotion and detention policy",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Eligibility for appearing Sem-End Examination",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Assessment & Evaluation",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 2,
+      "has_table": true
+    },
+    {
+      "section_name": "Semester-In Evaluation",
+      "pdf_page": 12,
+      "printed_page": "13",
+      "chunk_count": 2,
+      "has_table": false
+    },
+    {
+      "section_name": "Semester-End Evaluation",
+      "pdf_page": 13,
+      "printed_page": "14",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Absence in Assessment and Examination",
+      "pdf_page": 14,
+      "printed_page": "15",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Remedial Classes Policy",
+      "pdf_page": 14,
+      "printed_page": "15",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Assessment of Project/Research based Courses",
+      "pdf_page": 14,
+      "printed_page": "15",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Grading Process",
+      "pdf_page": 15,
+      "printed_page": "16",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Grading Process — Absolute Grading Table",
+      "pdf_page": 15,
+      "printed_page": "16",
+      "chunk_count": 1,
+      "has_table": true
+    },
+    {
+      "section_name": "Grading Process — Relative Grading Table",
+      "pdf_page": 15,
+      "printed_page": "16",
+      "chunk_count": 1,
+      "has_table": true
+    },
+    {
+      "section_name": "Course handout",
+      "pdf_page": 16,
+      "printed_page": "17",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Betterment",
+      "pdf_page": 16,
+      "printed_page": "17",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Supplementary",
+      "pdf_page": 16,
+      "printed_page": "17",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Revaluation",
+      "pdf_page": 17,
+      "printed_page": "18",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Credit Transfer",
+      "pdf_page": 17,
+      "printed_page": "18",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Semester Promotion policy",
+      "pdf_page": 18,
+      "printed_page": "19",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Counselling procedure",
+      "pdf_page": 18,
+      "printed_page": "19",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Mentor-Mentee allocation",
+      "pdf_page": 20,
+      "printed_page": "21",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Academic Counselling Board",
+      "pdf_page": 20,
+      "printed_page": "21",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Rustication policy",
+      "pdf_page": 20,
+      "printed_page": "21",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Malpractice penalty policy",
+      "pdf_page": 20,
+      "printed_page": "21",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Plagiarism Penalty Policy",
+      "pdf_page": 21,
+      "printed_page": "22",
+      "chunk_count": 1,
+      "has_table": false
+    },
+    {
+      "section_name": "Terminology",
+      "pdf_page": 22,
+      "printed_page": "23",
+      "chunk_count": 6,
+      "has_table": false
+    },
+    {
+      "section_name": "FAQs",
+      "pdf_page": 27,
+      "printed_page": "28",
+      "chunk_count": 2,
+      "has_table": false
+    }
+  ]
+}

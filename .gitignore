@@ -11,6 +11,8 @@ __pycache__/
 .venv/
 venv/
 env/
+*.egg-info/
+build/
 
 # Node / Frontend build
 frontend/node_modules/
@@ -24,15 +26,18 @@ dist/
 *.bak
 *.swp
 
-# Generated indexes, caches & downloaded local models
+# Heavy / local-only vectorstore caches & downloaded models (keep out of GitHub)
 vectorstore/chroma_db/
 vectorstore/models/
-vectorstore/embeddings.npy
-vectorstore/bm25_index.pkl
-vectorstore/chunks.json
-vectorstore/pages.json
-vectorstore/ingestion_meta.json
-vectorstore/image_ocr_cache.json
+
+# Note: Precomputed lightweight RAG index artifacts (~523 KB total) ARE intentionally
+# committed for Option B single-project Vercel serverless deployment:
+#   vectorstore/chunks.json
+#   vectorstore/pages.json
+#   vectorstore/bm25_index.pkl
+#   vectorstore/embeddings.npy
+#   vectorstore/ingestion_meta.json
+#   vectorstore/image_ocr_cache.json
 
 # OS / IDE / Local machine config
 .DS_Store

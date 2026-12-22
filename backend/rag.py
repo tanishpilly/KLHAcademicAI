@@ -188,13 +188,18 @@ class AcademicRAGPipeline:
         stats = retrieval_result["stats"]
         chunk_lookup = {c["chunk_id"]: c for c in chunks}
 
+        def _is_low_confidence(st: dict[str, Any]) -> bool:
+            if not st.get("dense_available", True):
+                return st["max_bm25_score"] < OUT_OF_SCOPE_BM25_THRESHOLD
+            return (
+                st["max_dense_score"] < OUT_OF_SCOPE_DENSE_THRESHOLD
+                and st["max_bm25_score"] < OUT_OF_SCOPE_BM25_THRESHOLD
+            )
+
         # Check API key availability
         if client is None:
             latency_ms = int((time.perf_counter() - t0) * 1000)
-            low_conf = (
-                stats["max_dense_score"] < OUT_OF_SCOPE_DENSE_THRESHOLD
-                and stats["max_bm25_score"] < OUT_OF_SCOPE_BM25_THRESHOLD
-            )
+            low_conf = _is_low_confidence(stats)
             citations = [] if low_conf else [_build_citation_object(c) for c in chunks[:4]]
             return {
                 "answer": (
@@ -226,13 +231,7 @@ class AcademicRAGPipeline:
             }
 
         # Low-confidence pre-filter guard ONLY for completely unrelated queries
-        if (
-            not chunks
-            or (
-                stats["max_dense_score"] < OUT_OF_SCOPE_DENSE_THRESHOLD
-                and stats["max_bm25_score"] < OUT_OF_SCOPE_BM25_THRESHOLD
-            )
-        ):
+        if not chunks or _is_low_confidence(stats):
             latency_ms = int((time.perf_counter() - t0) * 1000)
             return {
                 "answer": NOT_FOUND_MESSAGE,

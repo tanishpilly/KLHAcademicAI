@@ -4,26 +4,48 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from .config import (
-    CORS_ORIGINS,
-    DOCUMENT_NAME,
-    EMBEDDING_MODEL_NAME,
-    FINAL_TOP_K,
-    GEMINI_MODEL,
-    PDF_PATH,
-    VECTORSTORE_DIR,
-)
-from .ingestion import ingest_document, load_ingestion_meta
-from .rag import AcademicRAGPipeline
-from .retrieval import HybridRetriever
+# Ensure project root is on sys.path so Vercel can import backend/main.py directly
+# (without a parent package context) while preserving `uvicorn backend.main:app`.
+_ROOT_DIR = str(Path(__file__).resolve().parent.parent)
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
+
+if __package__ in (None, ""):
+    from backend.config import (
+        CORS_ORIGINS,
+        DOCUMENT_NAME,
+        EMBEDDING_MODEL_NAME,
+        FINAL_TOP_K,
+        GEMINI_MODEL,
+        PDF_PATH,
+        VECTORSTORE_DIR,
+    )
+    from backend.ingestion import ingest_document, load_ingestion_meta
+    from backend.rag import AcademicRAGPipeline
+    from backend.retrieval import HybridRetriever
+else:
+    from .config import (
+        CORS_ORIGINS,
+        DOCUMENT_NAME,
+        EMBEDDING_MODEL_NAME,
+        FINAL_TOP_K,
+        GEMINI_MODEL,
+        PDF_PATH,
+        VECTORSTORE_DIR,
+    )
+    from .ingestion import ingest_document, load_ingestion_meta
+    from .rag import AcademicRAGPipeline
+    from .retrieval import HybridRetriever
 
 logging.basicConfig(
     level=logging.INFO,

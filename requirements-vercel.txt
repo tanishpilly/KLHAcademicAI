@@ -1,0 +1,11 @@
+# Lean dependencies for Vercel serverless deployment (well under 250 MB unzipped limit).
+# Use together with precomputed vectorstore/*.{json,pkl,npy} artifacts (~0.5 MB total).
+# For full local/Render/Railway ingestion with PyTorch, ChromaDB, PyMuPDF, pdfplumber & RapidOCR,
+# continue using requirements.txt.
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+rank-bm25>=0.2.2
+google-genai>=1.0.0
+numpy>=1.26.0
