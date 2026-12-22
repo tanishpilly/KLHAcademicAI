@@ -35,11 +35,19 @@ def _expand_query_for_retrieval(query: str) -> str:
 
     if any(w in ql for w in ("split", "weightage", "marks", "calculate", "internal", "external")):
         extras.append("Semester-In Evaluation Semester-End Examination weightage pass percent")
+    if "attendance" in ql and any(w in ql for w in ("minimum", "required", "requirement", "mandatory", "need", "percent", "percentage", "promotion", "exam", "shortage")):
+        extras.append("Attendance requirements leading to promotion minimum attendance course promotion appearing semester-end exam")
     if "72%" in ql or re.search(r"\b\d{1,3}\s*%", ql):
         if "grade" in ql or "letter" in ql or "point" in ql or "absolute" in ql:
             extras.append("Absolute Grading Letter Grade Grade Point Percentage of marks 70 - 79")
     if "medical" in ql or "condonation" in ql:
         extras.append("Attendance requirements leading to promotion Attendance-based marks condonation medical emergencies zero marks even with condonation below 85% 75%")
+    if (
+        any(w in ql for w in ("credit", "credits"))
+        and not any(w in ql for w in ("minor", "double major", "honor", "honours"))
+        and any(w in ql for w in ("register", "limit", "maximum", "max", "load", "more than", "24", "30", "overload"))
+    ):
+        extras.append("Registration Process Key Guidelines recommended credit load maximum credit load summer term")
     if "copying" in ql or "cheat" in ql or "impersonat" in ql or "malpractice" in ql:
         extras.append("Malpractice penalty policy Clause 3 Clause 6 unauthorized material Rs. 1000")
     if "distinction" in ql or "first class" in ql:
@@ -176,7 +184,13 @@ class HybridRetriever:
     def _bm25_search(self, query: str, top_k: int) -> list[tuple[str, float]]:
         if self._bm25 is None or not self._bm25_ids:
             return []
-        tokens = tokenize_for_bm25(query)
+        query_stops = {
+            "is", "am", "are", "be", "in", "on", "at", "by", "of", "to", "as",
+            "an", "or", "if", "so", "it", "up", "no", "my", "me", "we", "he",
+            "she", "do", "does", "did", "can", "may", "many", "more", "than",
+            "about", "tell", "give", "much", "also", "then",
+        }
+        tokens = [t for t in tokenize_for_bm25(query) if t not in query_stops]
         if not tokens:
             return []
         scores = self._bm25.get_scores(tokens)
