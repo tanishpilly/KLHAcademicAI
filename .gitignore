@@ -1,0 +1,42 @@
+# Secrets & environment variables (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node / Frontend build
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Generated indexes, caches & downloaded local models
+vectorstore/chroma_db/
+vectorstore/models/
+vectorstore/embeddings.npy
+vectorstore/bm25_index.pkl
+vectorstore/chunks.json
+vectorstore/pages.json
+vectorstore/ingestion_meta.json
+vectorstore/image_ocr_cache.json
+
+# OS / IDE / Local machine config
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
