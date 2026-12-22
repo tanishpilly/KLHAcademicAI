@@ -6,7 +6,7 @@
     "api/index.py": {
       "maxDuration": 60,
       "includeFiles": "{backend/**,data/KLH_Document.pdf,vectorstore/*.{json,pkl,npy}}",
-      "excludeFiles": "{vectorstore/models/**,vectorstore/chroma_db/**,frontend/node_modules/**,frontend/dist/**,data/Problem_Statement.pdf,.env,.env.*}"
+      "excludeFiles": "{vectorstore/models/**,vectorstore/chroma_db/**,frontend/node_modules/**,frontend/dist/**,data/Problem_Statement.pdf,requirements.txt,requirements-vercel.txt,.env,.env.*}"
     }
   },
   "rewrites": [

@@ -1,0 +1,27 @@
+# Exclude full local ML/OCR requirements so Vercel installs ONLY lean pyproject.toml deps
+# (Local development still keeps and uses requirements.txt unchanged.)
+requirements.txt
+requirements-vercel.txt
+
+# Secrets & local environment files (NEVER upload)
+.env
+.env.*
+!.env.example
+
+# Heavy local-only directories & caches
+vectorstore/chroma_db/
+vectorstore/models/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.log
+*.tmp
+
+# Non-runtime files
+data/Problem_Statement.pdf
+configure_env.ps1
+HACKATHON_EXPLANATION.md
